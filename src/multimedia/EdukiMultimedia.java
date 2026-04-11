@@ -63,4 +63,5 @@ public abstract class EdukiMultimedia {
     public String getIzenburua() {
         return izenburua;
     }
+
 }

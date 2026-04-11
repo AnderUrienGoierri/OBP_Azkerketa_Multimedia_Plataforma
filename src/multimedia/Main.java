@@ -1,12 +1,11 @@
 package multimedia;
-// Main adarraren proba - Divergence
-// Proba mezua 1 - Ander
-// Proba mezua 2 - Ariketa
 
+import java.io.PrintStream; 
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        System.setOut(new PrintStream(System.out, true, "UTF-8"));
         Plataforma netflix = new Plataforma();
         Scanner sc = new Scanner(System.in);
         int aukera;
