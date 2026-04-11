@@ -1,0 +1,20 @@
+# Java Compiled Class Files
+*.class
+
+# Executables
+*.exe
+*.dll
+*.so
+
+# Directory-based project settings
+bin/
+target/
+
+# Eclipse Metadata
+#.project
+#.classpath
+#.settings/
+
+# OS specific files
+.DS_Store
+Thumbs.db
