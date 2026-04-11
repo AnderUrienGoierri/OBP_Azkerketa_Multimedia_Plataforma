@@ -1,4 +1,5 @@
 package multimedia;
+// Main adarraren proba - Divergence
 
 import java.util.Scanner;
 
