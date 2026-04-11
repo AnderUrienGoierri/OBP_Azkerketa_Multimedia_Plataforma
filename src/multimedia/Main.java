@@ -10,19 +10,30 @@ public class Main {
 
         // Hasierako datu batzuk plataforman, hutsik ez hasteko
         Filma peli1 = new Filma("Inception", "Christopher Nolan", 2010, 148, "+13", "Zientzia-fikzioa", true);
+        Filma peli2 = new Filma("Toy Story", "John Lasseter", 1995, 81, "TP", "Komedia", true);
+        
         peli1.balorazioaGehitu(5);
         peli1.balorazioaGehitu(4);
+        
         Telesaila serie1 = new Telesaila("Breaking Bad", "Vince Gilligan", 2008, 47, "+18", 5, 62, false);
+        
         serie1.balorazioaGehitu(5);
         serie1.balorazioaGehitu(5);
-        Filma peli2 = new Filma("Toy Story", "John Lasseter", 1995, 81, "TP", "Komedia", true);
+        
         
         // Dokumentala test egiteko
         Dokumentala doc1 = new Dokumentala("Our Planet", "Alastair Fothergill", 2019, 50, "TP", "Natura");
         
+        doc1.balorazioaGehitu(4);
+        doc1.balorazioaGehitu(4);
+        
+        // netfix plataforman gehitu eduki multimedia ezberdinak:
+        
         netflix.EdukiaGehitu(peli1);
-        netflix.EdukiaGehitu(serie1);
         netflix.EdukiaGehitu(peli2);
+        
+        netflix.EdukiaGehitu(serie1);
+        
         netflix.EdukiaGehitu(doc1);
 
         do {
@@ -115,7 +126,14 @@ public class Main {
                     break;
 
                 case 3:
-                    netflix.EdukiaErakutsi();
+                    System.out.println("\n--- Zer zerregndatu nahi duzu? ---");
+                    System.out.println("0. Guztiak");
+                    System.out.println("1. Filmak");
+                    System.out.println("2. Telesailak");
+                    System.out.println("3. Dokumentalak");
+                    System.out.print("Sartu aukera: ");
+                    int motaIragazi = sc.nextInt();
+                    netflix.EdukiakMotarenAraberaErakutsi(motaIragazi);
                     break;
 
                 case 4:
