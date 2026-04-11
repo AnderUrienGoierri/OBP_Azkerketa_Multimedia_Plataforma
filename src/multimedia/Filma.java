@@ -10,10 +10,11 @@ public class Filma extends EdukiMultimedia implements Reproduzigarri, Deskargaga
         this.kategoria = kategoria;
         this.saria = saria;
     }
-
+ // -------------------------------------------------
+    // KOSTUA
     @Override
     public double kostua() {
-        double k = 3.99;
+        double k = 5;
         if (saria) {
             k += 1.00;
         }
@@ -22,6 +23,7 @@ public class Filma extends EdukiMultimedia implements Reproduzigarri, Deskargaga
         }
         return k;
     }
+ // -------------------------------------------------
 
     @Override
     public String reproduzitu() {
@@ -40,6 +42,7 @@ public class Filma extends EdukiMultimedia implements Reproduzigarri, Deskargaga
 
     @Override
     public void informazioaErakutsi() {
+        System.out.println("  FILMA - " + getIzenburua());
         super.informazioaErakutsi();
         System.out.println("Kategoria: " + kategoria);
         System.out.println("Saria: " + (saria ? "Bai" : "Ez"));

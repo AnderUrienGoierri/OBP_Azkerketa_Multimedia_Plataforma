@@ -25,6 +25,7 @@ public class Dokumentala extends EdukiMultimedia implements Reproduzigarri {
 
     @Override
     public void informazioaErakutsi() {
+        System.out.println("  DOKUMENTALA - " + getIzenburua());
         super.informazioaErakutsi();
         System.out.println("Gaia: " + gaia);
         System.out.println("Kostua: " + String.format("%.2f", kostua()) + " \u20AC");

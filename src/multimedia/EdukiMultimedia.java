@@ -1,12 +1,12 @@
 package multimedia;
 
 public abstract class EdukiMultimedia {
-    private String izenburua;
+    private String izenburua;  // hau bi aldiz errepikatuta nuen copy&paste egiteagatik
     private String zuzendaria;
     private int argitaratzeUrtea;
     private int iraupena;
     private String adinKalifikazioa; // "TP", "+7", "+13", "+16", "+18"
-    private int[] balorazioak;
+    private int[] balorazioak;     // hau gaizki nuen [] gabe
     private int balorazioKopurua;
 
     public EdukiMultimedia(String izenburua, String zuzendaria, int argitaratzeUrtea, int iraupena,
@@ -58,7 +58,7 @@ public abstract class EdukiMultimedia {
         System.out.println("Batezbesteko balorazioa: " + String.format("%.2f", balorazioa()));
     }
 
-    public abstract double kostua();
+    public abstract double kostua();  // klase-ume bakoitzak bere inplementazio propioa du
 
     public String getIzenburua() {
         return izenburua;

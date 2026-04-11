@@ -37,10 +37,11 @@ public class Telesaila extends EdukiMultimedia implements Reproduzigarri {
 
     @Override
     public void informazioaErakutsi() {
+        System.out.println("  TELESAILA - " + getIzenburua());
         super.informazioaErakutsi();
         System.out.println("Denboraldiak: " + denboraldiak);
         System.out.println("Atalak: " + atalak);
         System.out.println("Emisioan: " + (emisioan ? "Bai" : "Ez"));
-        System.out.println("Kostua: " + kostua() + "€");
+        System.out.println("Kostua: " + String.format("%.2f", kostua()) + " \u20AC");
     }
 }
