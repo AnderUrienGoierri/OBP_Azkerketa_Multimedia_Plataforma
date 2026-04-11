@@ -1,5 +1,6 @@
 package multimedia;
 // Proba mezua 1 - Ander
+// Proba mezua 2 - Ariketa
 
 import java.util.Scanner;
 
