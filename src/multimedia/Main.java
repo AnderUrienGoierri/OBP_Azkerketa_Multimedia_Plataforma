@@ -6,6 +6,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws Exception {
         System.setOut(new PrintStream(System.out, true, "UTF-8"));
+        
+        // plataforma bat sortu:
         Plataforma netflix = new Plataforma();
         Scanner sc = new Scanner(System.in);
         int aukera;
@@ -15,19 +17,22 @@ public class Main {
         Filma peli2 = new Filma("Toy Story", "John Lasseter", 1995, 81, "TP", "Komedia", true);
         
         peli1.balorazioaGehitu(5);
-        peli1.balorazioaGehitu(4);
+        peli1.balorazioaGehitu(5);  // balorazio onena Inception
+        
+        peli2.balorazioaGehitu(1);
         
         Telesaila serie1 = new Telesaila("Breaking Bad", "Vince Gilligan", 2008, 47, "+18", 5, 62, false);
         
-        serie1.balorazioaGehitu(5);
-        serie1.balorazioaGehitu(5);
+        serie1.balorazioaGehitu(4);
+        serie1.balorazioaGehitu(4);   
         
         
         // Dokumentala test egiteko
         Dokumentala doc1 = new Dokumentala("Our Planet", "Alastair Fothergill", 2019, 50, "TP", "Natura");
         
-        doc1.balorazioaGehitu(4);
-        doc1.balorazioaGehitu(4);
+        doc1.balorazioaGehitu(2);
+        doc1.balorazioaGehitu(3);
+        doc1.balorazioaGehitu(3);
         
         // netfix plataforman gehitu eduki multimedia ezberdinak:
         
@@ -48,6 +53,7 @@ public class Main {
             System.out.println("6. Adin baterako egokiak diren edukiak iragazi");
             System.out.println("7. Erreproduzitu eduki multimedia bat");
             System.out.println("8. Deskargatu filma bat (Deskargagarria)");
+            System.out.println("9. Baloratu eduki bat");
             System.out.println("0. Irten programatik");
             System.out.print("Sartu zure aukera: ");
 
@@ -188,6 +194,48 @@ public class Main {
                         System.out.println(((Deskargagarri) desk).deskargatu());
                     } else {
                         System.out.println("Eduki hau ez da deskargagarria.");
+                    }
+                    break;
+
+                case 9:
+                    System.out.println("\n--- Zer mota baloratu nahi duzu? ---");
+                    System.out.println("1. Filma");
+                    System.out.println("2. Telesaila");
+                    System.out.println("3. Dokumentala");
+                    System.out.print("Sartu aukera: ");
+                    int motaBal = sc.nextInt();
+                    sc.nextLine(); // Bufferra garbitu
+
+                    // Mota horretako edukiak erakutsi
+                    System.out.println("\n--- Eskuragarri dauden edukiak ---");
+                    netflix.EdukiakMotarenAraberaErakutsi(motaBal);
+
+                    System.out.print("\nSartu baloratu nahi duzun edukiaren izenburua: ");
+                    String izenBal = sc.nextLine();
+                    EdukiMultimedia edukiBal = netflix.EdukiaBilatu(izenBal);
+
+                    if (edukiBal != null) {
+                        // Mota egiaztatu
+                        boolean motaZuzena = false;
+                        if (motaBal == 1 && edukiBal instanceof Filma) motaZuzena = true;
+                        if (motaBal == 2 && edukiBal instanceof Telesaila) motaZuzena = true;
+                        if (motaBal == 3 && edukiBal instanceof Dokumentala) motaZuzena = true;
+
+                        if (motaZuzena) {
+                            System.out.print("Sartu zure balorazioa (1-5): ");
+                            int puntuak = sc.nextInt();
+                            if (puntuak >= 1 && puntuak <= 5) {
+                                edukiBal.balorazioaGehitu(puntuak);
+                                System.out.println("Balorazioa gordeta! \"" + edukiBal.getIzenburua() + "\" -> " + puntuak + " puntu.");
+                                System.out.println("Batezbesteko berria: " + String.format("%.2f", edukiBal.balorazioa()));
+                            } else {
+                                System.out.println("Errorea: Puntuazioa 1 eta 5 artean izan behar da.");
+                            }
+                        } else {
+                            System.out.println("Errorea: Eduki hori ez da aukeratutako motakoa.");
+                        }
+                    } else {
+                        System.out.println("Ez da edukirik aurkitu izenburu horrekin.");
                     }
                     break;
 

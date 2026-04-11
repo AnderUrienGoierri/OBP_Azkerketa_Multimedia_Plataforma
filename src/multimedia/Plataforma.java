@@ -119,7 +119,7 @@ public class Plataforma {
     public double Irabaziak() {
         double batura = 0;
         for (int i = 0; i < edukiKopurua; i++) {
-            batura += edukiak[i].kostua();           // breakpoint jartzen dugu hemen 
+            batura += edukiak[i].kostua();           // debug egiteko breakpoint jartzen dugu hemen 
         }
         return batura;
     }
