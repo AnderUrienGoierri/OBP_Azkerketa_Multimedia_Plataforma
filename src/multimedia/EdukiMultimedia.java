@@ -20,7 +20,7 @@ public abstract class EdukiMultimedia {
         this.balorazioKopurua = 0;
     }
 
-    // This method is required by UML implicitly or if the user wants to add ratings
+    
     public void balorazioaGehitu(int puntuak) {
         if (balorazioKopurua < 100 && puntuak >= 1 && puntuak <= 5) {
             balorazioak[balorazioKopurua] = puntuak;
@@ -55,7 +55,7 @@ public abstract class EdukiMultimedia {
         System.out.println("Urtea: " + argitaratzeUrtea);
         System.out.println("Iraupena: " + iraupena + " min");
         System.out.println("Adin-kalifikazioa: " + adinKalifikazioa);
-        System.out.println("Batezbesteko balorazioa: " + String.format("%.2f", balorazioa()));
+        System.out.println("Batezbesteko balorazioa: " + String.format("%.2f", balorazioa()) + " (" + balorazioKopurua + " balorazio)");
     }
 
     public abstract double kostua();  // klase-ume bakoitzak bere inplementazio propioa du

@@ -14,7 +14,7 @@ public class Filma extends EdukiMultimedia implements Reproduzigarri, Deskargaga
     // KOSTUA
     @Override
     public double kostua() {
-        double k = 5;
+        double k = 3.95;
         if (saria) {
             k += 1.00;
         }
